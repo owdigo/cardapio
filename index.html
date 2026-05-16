@@ -4,569 +4,720 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lanchonete Borcelle — Cardápio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cream: #FAF3E8;
-      --cream-dark: #F2E8D5;
-      --red: #D93B2B;
-      --red-dark: #B52E1F;
-      --red-light: #F0513F;
+      --cream: #FBF5EA;
+      --cream2: #F5EBDA;
+      --red: #D63027;
+      --red2: #B8251D;
       --orange: #E8612A;
-      --text: #1A1A1A;
-      --text-light: #555;
+      --text: #1C1C1C;
+      --text2: #5A5A5A;
+      --text3: #9A9A9A;
       --white: #FFFFFF;
+      --shadow: 0 2px 16px rgba(0,0,0,0.08);
+      --shadow-hover: 0 6px 28px rgba(0,0,0,0.13);
+      --radius: 16px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: var(--cream);
+      background: var(--cream);
       color: var(--text);
-      max-width: 480px;
+      max-width: 430px;
       margin: 0 auto;
       min-height: 100vh;
-      position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── HERO ── */
+    @media (min-width: 430px) {
+      body { box-shadow: 0 0 60px rgba(0,0,0,0.15); }
+    }
+
+    /* ─── HERO ─── */
     .hero {
-      background-color: var(--cream);
-      padding: 28px 24px 0;
       position: relative;
+      background: linear-gradient(160deg, #C0281F 0%, #D63027 45%, #E8612A 100%);
+      padding: 48px 24px 80px;
+      overflow: hidden;
     }
 
-    .hero-top {
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-inner {
+      position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
     }
 
-    .hero-title {
-      font-size: 13px;
+    .hero-eyebrow {
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--text-light);
-      margin-bottom: 4px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 6px;
     }
 
     .hero-name {
-      font-size: 38px;
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
       font-weight: 900;
-      line-height: 1.1;
-      color: var(--text);
-      letter-spacing: -0.5px;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -1px;
     }
 
-    /* Logo badge */
-    .logo-badge {
-      background-color: var(--red);
+    .hero-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,0.25);
       border-radius: 50%;
-      width: 100px;
-      height: 100px;
+      width: 88px;
+      height: 88px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(217,59,43,0.35);
     }
 
-    .logo-badge span.lachonete {
-      font-size: 7.5px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.85);
-    }
-
-    .logo-badge .burger-icon {
-      font-size: 32px;
-      line-height: 1;
-      margin: 2px 0;
-    }
-
-    .logo-badge span.brand {
-      font-size: 13px;
-      font-weight: 900;
+    .hero-badge .b-icon { font-size: 30px; line-height: 1; }
+    .hero-badge .b-name {
+      font-size: 9px;
+      font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--white);
+      margin-top: 4px;
     }
 
-    /* Divider line under logo */
-    .logo-badge .line {
-      width: 50px;
-      height: 1.5px;
-      background: rgba(255,255,255,0.5);
-      margin: 3px 0 2px;
+    .hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      line-height: 0;
     }
 
-    /* ── NAV TABS ── */
-    .nav-tabs {
+    /* ─── DESTAQUE ─── */
+    .destaque-banner {
+      background: linear-gradient(135deg, #1C1C1C 0%, #333 100%);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: -20px 20px 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .destaque-banner::after {
+      content: '🍔';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 48px;
+      opacity: 0.3;
+    }
+
+    .destaque-banner .label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .destaque-banner .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .destaque-banner .desc {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    .destaque-price {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .destaque-price .price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .destaque-price .badge {
+      background: var(--red);
+      color: var(--white);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ─── STICKY NAV ─── */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 12px 20px;
+    }
+
+    .nav-scroll {
       display: flex;
       gap: 8px;
-      padding: 20px 24px 0;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
 
-    .nav-tab {
+    .nav-pill {
       flex-shrink: 0;
       padding: 8px 18px;
       border-radius: 50px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-      background: var(--cream-dark);
-      color: var(--text-light);
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text3);
+      transition: all 0.2s ease;
     }
 
-    .nav-tab.active, .nav-tab:hover {
+    .nav-pill.active {
       background: var(--red);
       color: var(--white);
+      box-shadow: 0 3px 12px rgba(214,48,39,0.35);
     }
 
-    /* ── WAVE DIVIDER ── */
-    .wave {
-      width: 100%;
-      overflow: hidden;
-      line-height: 0;
-      margin-top: 20px;
-    }
-    .wave svg { display: block; width: 100%; }
-
-    /* ── SECTION ── */
-    .section {
-      padding: 0 24px 8px;
+    .nav-pill:not(.active):hover {
+      border-color: var(--red);
+      color: var(--red);
     }
 
-    .section-header {
+    /* ─── SECTION ─── */
+    .section { padding: 28px 20px 8px; }
+
+    .section-title {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      margin-top: 28px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .section-header h2 {
-      font-size: 32px;
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
       font-weight: 900;
       color: var(--text);
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
     }
 
-    .section-header .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--red);
-      border-radius: 50%;
-      flex-shrink: 0;
+    .section-title .accent-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--red), transparent);
+      border-radius: 2px;
     }
 
-    /* ── MENU ITEM ── */
-    .menu-item {
+    /* ─── MENU CARD ─── */
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(0,0,0,0.07);
       gap: 12px;
+      opacity: 0;
+      transform: translateY(12px);
     }
 
-    .menu-item:last-child { border-bottom: none; }
+    .menu-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.2s;
+    }
 
-    .item-info { flex: 1; }
+    .menu-card:active { box-shadow: var(--shadow-hover); transform: scale(0.98); }
 
-    .item-name {
-      font-size: 13px;
-      font-weight: 800;
+    .card-left { flex: 1; }
+
+    .card-tags { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; }
+
+    .tag {
+      font-size: 9px;
+      font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .item-desc {
-      font-size: 11.5px;
-      font-weight: 400;
-      color: var(--text-light);
-      line-height: 1.5;
-    }
-
-    .item-price {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--red);
-      white-space: nowrap;
-      padding-top: 1px;
-    }
-
-    /* ── BEBIDAS (sem descrição, linha compacta) ── */
-    .menu-item.compact {
-      padding: 11px 0;
-    }
-
-    .menu-item.compact .item-name {
-      margin-bottom: 0;
-      font-size: 12.5px;
-    }
-
-    /* ── ACRÉSCIMOS (chips) ── */
-    .extras-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-bottom: 8px;
-    }
-
-    .extra-chip {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .extra-chip .item-name {
-      font-size: 11px;
-      margin-bottom: 0;
-    }
-
-    .extra-chip .item-price {
-      font-size: 12px;
-    }
-
-    /* ── HERO BURGER IMAGE ── */
-    .burger-img-wrap {
-      width: 100%;
-      margin-top: 24px;
-      border-radius: 20px 20px 0 0;
-      overflow: hidden;
-      height: 220px;
-      background: linear-gradient(135deg, #C0392B 0%, #E74C3C 50%, #E8612A 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .burger-placeholder {
-      font-size: 110px;
-      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3));
-    }
-
-    .burger-blob {
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      right: 0;
-    }
-
-    /* ── RED BLOB SECTION (bebidas bg) ── */
-    .red-section {
-      background: var(--red);
-      margin: 0 -0px;
-      padding: 28px 24px 28px;
-      position: relative;
-    }
-
-    .red-section .section-header h2 {
-      color: var(--white);
-    }
-
-    .red-section .dot { background: var(--white); }
-
-    .red-section .menu-item {
-      border-bottom-color: rgba(255,255,255,0.15);
-    }
-
-    .red-section .item-name { color: var(--white); }
-
-    .red-section .item-price {
-      color: var(--white);
-      background: rgba(255,255,255,0.2);
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 20px;
-      font-size: 12px;
     }
 
-    /* ── FOOTER ── */
-    .footer {
-      background: var(--text);
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    .tag-popular { background: #FFF0EE; color: var(--red); border: 1px solid #FFD0CC; }
+    .tag-frango  { background: #EDFAF3; color: #1A7A45; border: 1px solid #B8EDD0; }
+
+    .card-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
     }
 
-    .footer-icon {
-      background: var(--red);
-      border-radius: 50%;
-      width: 48px;
-      height: 48px;
+    .card-desc {
+      font-size: 11.5px;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    .card-right {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .footer-info p {
+    .card-price { font-size: 15px; font-weight: 800; color: var(--red); }
+
+    .add-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--red);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 3px 10px rgba(214,48,39,0.4);
+    }
+
+    .add-btn:active { transform: scale(0.88); }
+
+    /* ─── BEBIDAS ─── */
+    .dark-section {
+      background: #1C1C1C;
+      margin: 20px 0 0;
+      padding: 28px 20px 36px;
+      position: relative;
+    }
+
+    .dark-section::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: #1C1C1C;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .dark-section .section-title h2 { color: var(--white); }
+    .dark-section .accent-line { background: linear-gradient(to right, rgba(255,255,255,0.4), transparent); }
+
+    .drink-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .drink-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .drink-left { display: flex; align-items: center; gap: 12px; }
+
+    .drink-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .drink-name { font-size: 13px; font-weight: 600; color: var(--white); }
+
+    .drink-price {
       font-size: 13px;
       font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.3px;
+      color: var(--orange);
+      background: rgba(232,97,42,0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
     }
 
-    .footer-info p:last-child {
-      color: rgba(255,255,255,0.55);
-      font-weight: 500;
-      font-size: 12px;
-      margin-top: 2px;
+    /* ─── ACRÉSCIMOS ─── */
+    .extras-wrap { padding: 28px 20px 8px; }
+
+    .extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .extra-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
     }
 
-    /* ── RED WAVE TOP ── */
-    .wave-top {
-      overflow: hidden;
-      line-height: 0;
-      background: var(--cream);
+    .extra-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    .wave-top svg { display: block; width: 100%; }
 
-    .wave-bottom {
-      overflow: hidden;
-      line-height: 0;
-      background: var(--red);
-    }
-    .wave-bottom svg { display: block; width: 100%; }
+    .extra-emoji { font-size: 24px; }
+    .extra-name { font-size: 11.5px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.3px; }
+    .extra-price { font-size: 13px; font-weight: 800; color: var(--red); }
 
-    /* ── SCROLLBAR ── */
-    @media (min-width: 480px) {
-      body { box-shadow: 0 0 40px rgba(0,0,0,0.12); }
+    /* ─── INFO STRIP ─── */
+    .info-strip {
+      margin: 24px 20px 0;
+      background: var(--cream2);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
     }
+
+    .info-icon { font-size: 24px; flex-shrink: 0; }
+
+    .info-text p:first-child { font-size: 12px; font-weight: 700; color: var(--text); }
+    .info-text p:last-child { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: #111; padding: 28px 24px 36px; margin-top: 28px; }
+
+    .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+    .footer-logo .icon {
+      width: 44px; height: 44px;
+      background: var(--red); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+
+    .footer-logo .name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--white); }
+    .footer-logo .sub { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+    .footer-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 16px 0; }
+
+    .footer-contacts { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-contact { display: flex; align-items: center; gap: 10px; }
+
+    .footer-contact .ico {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+
+    .footer-contact span { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); }
+
+    .footer-copy { text-align: center; font-size: 10px; color: rgba(255,255,255,0.2); margin-top: 24px; letter-spacing: 0.5px; }
+
+    /* ─── TRANSITION DELAYS ─── */
+    .menu-card:nth-child(1) { transition-delay: 0ms; }
+    .menu-card:nth-child(2) { transition-delay: 60ms; }
+    .menu-card:nth-child(3) { transition-delay: 120ms; }
+    .menu-card:nth-child(4) { transition-delay: 180ms; }
+    .menu-card:nth-child(5) { transition-delay: 240ms; }
+    .menu-card:nth-child(6) { transition-delay: 300ms; }
+
+    .extra-card:nth-child(1) { transition-delay: 0ms; }
+    .extra-card:nth-child(2) { transition-delay: 60ms; }
+    .extra-card:nth-child(3) { transition-delay: 120ms; }
+    .extra-card:nth-child(4) { transition-delay: 180ms; }
+    .extra-card:nth-child(5) { transition-delay: 240ms; }
+    .extra-card:nth-child(6) { transition-delay: 300ms; }
   </style>
 </head>
 <body>
 
   <!-- HERO -->
   <div class="hero">
-    <div class="hero-top">
+    <div class="hero-inner">
       <div>
-        <div class="hero-title">Lanchonete</div>
+        <div class="hero-eyebrow">Lanchonete</div>
         <div class="hero-name">Borcelle</div>
+        <div class="hero-sub">Hambúrgueres artesanais desde sempre</div>
       </div>
-      <div class="logo-badge">
-        <span class="lachonete">Lachonete</span>
-        <div class="line"></div>
-        <div class="burger-icon">🍔</div>
-        <div class="line"></div>
-        <span class="brand">Borcelle</span>
+      <div class="hero-badge">
+        <div class="b-icon">🍔</div>
+        <div class="b-name">Borcelle</div>
       </div>
+    </div>
+    <div class="hero-wave">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 52" preserveAspectRatio="none">
+        <path d="M0,20 C80,50 160,0 215,28 C270,56 350,8 430,30 L430,52 L0,52 Z" fill="#FBF5EA"/>
+      </svg>
     </div>
   </div>
 
-  <!-- NAV TABS -->
-  <div class="nav-tabs">
-    <button class="nav-tab active" onclick="scrollTo('sanduiches')">Sanduíches</button>
-    <button class="nav-tab" onclick="scrollTo('bebidas')">Bebidas</button>
-    <button class="nav-tab" onclick="scrollTo('acrescimos')">Acréscimos</button>
+  <!-- DESTAQUE -->
+  <div class="destaque-banner">
+    <div class="label">⭐ Mais pedido</div>
+    <div class="title">Turbinado</div>
+    <div class="desc">Bovino 180g, queijo, cebola, bacon e milho</div>
+    <div class="destaque-price">
+      <span class="price">R$10</span>
+      <span class="badge">Top 1</span>
+    </div>
   </div>
 
-  <!-- BURGER IMAGE BANNER -->
-  <div class="burger-img-wrap">
-    <div class="burger-placeholder">🍔</div>
-    <svg class="burger-blob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" preserveAspectRatio="none">
-      <path d="M0,20 Q120,40 240,20 Q360,0 480,20 L480,40 L0,40 Z" fill="#FAF3E8"/>
-    </svg>
-  </div>
+  <!-- STICKY NAV -->
+  <nav class="sticky-nav">
+    <div class="nav-scroll">
+      <button class="nav-pill active" data-target="sanduiches">Sanduíches</button>
+      <button class="nav-pill" data-target="bebidas">Bebidas</button>
+      <button class="nav-pill" data-target="acrescimos">Acréscimos</button>
+    </div>
+  </nav>
 
   <!-- SANDUÍCHES -->
   <div class="section" id="sanduiches">
-    <div class="section-header">
-      <div class="dot"></div>
+    <div class="section-title">
       <h2>Sanduíches</h2>
+      <div class="accent-line"></div>
     </div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <div class="item-name">Simples</div>
-        <div class="item-desc">Hambúrguer bovino 180g, queijo, cebola</div>
+    <div class="menu-card">
+      <div class="card-left">
+        <div class="card-tags"><span class="tag tag-popular">Popular</span></div>
+        <div class="card-name">Simples</div>
+        <div class="card-desc">Hambúrguer bovino 180g, queijo, cebola</div>
       </div>
-      <div class="item-price">R$12</div>
-    </div>
-
-    <div class="menu-item">
-      <div class="item-info">
-        <div class="item-name">Bacon</div>
-        <div class="item-desc">Hambúrguer bovino 180g, queijo, cebola e bacon</div>
+      <div class="card-right">
+        <div class="card-price">R$12</div>
+        <button class="add-btn" aria-label="Adicionar">+</button>
       </div>
-      <div class="item-price">R$10</div>
     </div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <div class="item-name">Duplo</div>
-        <div class="item-desc">Dois hambúrgueres 150g, queijo mussarela, cebola</div>
+    <div class="menu-card">
+      <div class="card-left">
+        <div class="card-name">Bacon</div>
+        <div class="card-desc">Hambúrguer bovino 180g, queijo, cebola e bacon</div>
       </div>
-      <div class="item-price">R$12</div>
-    </div>
-
-    <div class="menu-item">
-      <div class="item-info">
-        <div class="item-name">Turbinado</div>
-        <div class="item-desc">Hambúrguer bovino 180g, queijo, cebola, bacon, milho</div>
+      <div class="card-right">
+        <div class="card-price">R$10</div>
+        <button class="add-btn" aria-label="Adicionar">+</button>
       </div>
-      <div class="item-price">R$10</div>
     </div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <div class="item-name">Frango</div>
-        <div class="item-desc">Hambúrguer de frango, queijo mussarela, cebola</div>
+    <div class="menu-card">
+      <div class="card-left">
+        <div class="card-tags"><span class="tag tag-popular">Popular</span></div>
+        <div class="card-name">Duplo</div>
+        <div class="card-desc">Dois hambúrgueres 150g, queijo mussarela, cebola</div>
       </div>
-      <div class="item-price">R$10</div>
-    </div>
-
-    <div class="menu-item">
-      <div class="item-info">
-        <div class="item-name">Frango com Bacon</div>
-        <div class="item-desc">Hambúrguer de frango, queijo mussarela, cebola e bacon</div>
+      <div class="card-right">
+        <div class="card-price">R$12</div>
+        <button class="add-btn" aria-label="Adicionar">+</button>
       </div>
-      <div class="item-price">R$10</div>
     </div>
-  </div>
 
-  <!-- WAVE into red section -->
-  <div class="wave-top">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 50" preserveAspectRatio="none">
-      <path d="M0,0 Q120,50 240,25 Q360,0 480,35 L480,50 L0,50 Z" fill="#D93B2B"/>
-    </svg>
+    <div class="menu-card">
+      <div class="card-left">
+        <div class="card-tags"><span class="tag tag-popular">Popular</span></div>
+        <div class="card-name">Turbinado</div>
+        <div class="card-desc">Hambúrguer bovino 180g, queijo, cebola, bacon, milho</div>
+      </div>
+      <div class="card-right">
+        <div class="card-price">R$10</div>
+        <button class="add-btn" aria-label="Adicionar">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-left">
+        <div class="card-tags"><span class="tag tag-frango">Frango</span></div>
+        <div class="card-name">Frango</div>
+        <div class="card-desc">Hambúrguer de frango, queijo mussarela, cebola</div>
+      </div>
+      <div class="card-right">
+        <div class="card-price">R$10</div>
+        <button class="add-btn" aria-label="Adicionar">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-left">
+        <div class="card-tags"><span class="tag tag-frango">Frango</span></div>
+        <div class="card-name">Frango com Bacon</div>
+        <div class="card-desc">Hambúrguer de frango, queijo mussarela, cebola e bacon</div>
+      </div>
+      <div class="card-right">
+        <div class="card-price">R$10</div>
+        <button class="add-btn" aria-label="Adicionar">+</button>
+      </div>
+    </div>
   </div>
 
   <!-- BEBIDAS -->
-  <div class="red-section" id="bebidas">
-    <div class="section-header">
-      <div class="dot"></div>
+  <div class="dark-section" id="bebidas">
+    <div class="section-title">
       <h2>Bebidas</h2>
+      <div class="accent-line"></div>
     </div>
-
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Refrigerante de Cola</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Refrigerante de Limão</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Refrigerante Zero</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Soda Italiana</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Suco de Laranja</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Cerveja</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Água com Gás</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-    <div class="menu-item compact">
-      <div class="item-info"><div class="item-name">Água sem Gás</div></div>
-      <div class="item-price">R$12</div>
-    </div>
-  </div>
-
-  <!-- WAVE out of red section -->
-  <div class="wave-bottom">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 50" preserveAspectRatio="none">
-      <path d="M0,15 Q120,50 240,25 Q360,0 480,40 L480,0 L0,0 Z" fill="#FAF3E8"/>
-    </svg>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">🥤</div><div class="drink-name">Refrigerante de Cola</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">🍋</div><div class="drink-name">Refrigerante de Limão</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">🫧</div><div class="drink-name">Refrigerante Zero</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">✨</div><div class="drink-name">Soda Italiana</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">🍊</div><div class="drink-name">Suco de Laranja</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">🍺</div><div class="drink-name">Cerveja</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">💧</div><div class="drink-name">Água com Gás</div></div><div class="drink-price">R$12</div></div>
+    <div class="drink-card"><div class="drink-left"><div class="drink-icon">💧</div><div class="drink-name">Água sem Gás</div></div><div class="drink-price">R$12</div></div>
   </div>
 
   <!-- ACRÉSCIMOS -->
-  <div class="section" id="acrescimos">
-    <div class="section-header">
-      <div class="dot"></div>
+  <div class="extras-wrap" id="acrescimos">
+    <div class="section-title">
       <h2>Acréscimo</h2>
+      <div class="accent-line"></div>
     </div>
-
     <div class="extras-grid">
-      <div class="extra-chip">
-        <span class="item-name">Queijo</span>
-        <span class="item-price">R$7</span>
-      </div>
-      <div class="extra-chip">
-        <span class="item-name">Bacon</span>
-        <span class="item-price">R$5</span>
-      </div>
-      <div class="extra-chip">
-        <span class="item-name">Queijo Parmesão</span>
-        <span class="item-price">R$4</span>
-      </div>
-      <div class="extra-chip">
-        <span class="item-name">Cebola</span>
-        <span class="item-price">R$4</span>
-      </div>
-      <div class="extra-chip">
-        <span class="item-name">Requeijão</span>
-        <span class="item-price">R$4</span>
-      </div>
-      <div class="extra-chip">
-        <span class="item-name">Batata Frita</span>
-        <span class="item-price">R$4</span>
-      </div>
+      <div class="extra-card"><div class="extra-emoji">🧀</div><div class="extra-name">Queijo</div><div class="extra-price">R$7</div></div>
+      <div class="extra-card"><div class="extra-emoji">🥓</div><div class="extra-name">Bacon</div><div class="extra-price">R$5</div></div>
+      <div class="extra-card"><div class="extra-emoji">🧀</div><div class="extra-name">Queijo Parmesão</div><div class="extra-price">R$4</div></div>
+      <div class="extra-card"><div class="extra-emoji">🧅</div><div class="extra-name">Cebola</div><div class="extra-price">R$4</div></div>
+      <div class="extra-card"><div class="extra-emoji">🫙</div><div class="extra-name">Requeijão</div><div class="extra-price">R$4</div></div>
+      <div class="extra-card"><div class="extra-emoji">🍟</div><div class="extra-name">Batata Frita</div><div class="extra-price">R$4</div></div>
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-icon">🕐</div>
+    <div class="info-text">
+      <p>Horário de funcionamento</p>
+      <p>Seg – Sex: 11h às 22h &nbsp;|&nbsp; Sáb – Dom: 11h às 23h</p>
     </div>
   </div>
 
   <!-- FOOTER -->
   <div class="footer">
-    <div class="footer-icon">🍔</div>
-    <div class="footer-info">
-      <p>@grandesite</p>
-      <p>(12) 3456-7890</p>
+    <div class="footer-logo">
+      <div class="icon">🍔</div>
+      <div>
+        <div class="name">Borcelle</div>
+        <div class="sub">Lanchonete</div>
+      </div>
     </div>
+    <div class="footer-divider"></div>
+    <div class="footer-contacts">
+      <div class="footer-contact"><div class="ico">📷</div><span>@grandesite</span></div>
+      <div class="footer-contact"><div class="ico">📞</div><span>(12) 3456-7890</span></div>
+    </div>
+    <div class="footer-copy">© 2025 Lanchonete Borcelle</div>
   </div>
 
   <script>
-    function scrollTo(id) {
-      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      event.target.classList.add('active');
-    }
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
-    // Highlight active tab on scroll
+    document.querySelectorAll('.menu-card, .drink-card, .extra-card').forEach(el => observer.observe(el));
+
+    // Active nav highlight on scroll
     const sections = ['sanduiches', 'bebidas', 'acrescimos'];
-    const tabs = document.querySelectorAll('.nav-tab');
+    const pills = document.querySelectorAll('.nav-pill');
 
-    window.addEventListener('scroll', () => {
-      let current = sections[0];
-      sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          pills.forEach(p => p.classList.remove('active'));
+          const active = document.querySelector(`[data-target="${e.target.id}"]`);
+          if (active) {
+            active.classList.add('active');
+            active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        }
       });
-      tabs.forEach((tab, i) => {
-        tab.classList.toggle('active', sections[i] === current);
+    }, { threshold: 0.35 });
+
+    sections.forEach(id => { const el = document.getElementById(id); if (el) navObserver.observe(el); });
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const target = document.getElementById(pill.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Add button feedback
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.textContent = '✓';
+        this.style.background = '#1A7A45';
+        this.style.boxShadow = '0 3px 10px rgba(26,122,69,0.4)';
+        setTimeout(() => {
+          this.textContent = '+';
+          this.style.background = '';
+          this.style.boxShadow = '';
+        }, 900);
       });
     });
   </script>
