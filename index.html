@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanchonete Borcelle — Cardápio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF3E8;
+      --cream-dark: #F2E8D5;
+      --red: #D93B2B;
+      --red-dark: #B52E1F;
+      --red-light: #F0513F;
+      --orange: #E8612A;
+      --text: #1A1A1A;
+      --text-light: #555;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background-color: var(--cream);
+      padding: 28px 24px 0;
+      position: relative;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .hero-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .hero-name {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    /* Logo badge */
+    .logo-badge {
+      background-color: var(--red);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(217,59,43,0.35);
+    }
+
+    .logo-badge span.lachonete {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .logo-badge .burger-icon {
+      font-size: 32px;
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    .logo-badge span.brand {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    /* Divider line under logo */
+    .logo-badge .line {
+      width: 50px;
+      height: 1.5px;
+      background: rgba(255,255,255,0.5);
+      margin: 3px 0 2px;
+    }
+
+    /* ── NAV TABS ── */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 20px 24px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      background: var(--cream-dark);
+      color: var(--text-light);
+    }
+
+    .nav-tab.active, .nav-tab:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* ── WAVE DIVIDER ── */
+    .wave {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-top: 20px;
+    }
+    .wave svg { display: block; width: 100%; }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 0 24px 8px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      margin-top: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .section-header .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── MENU ITEM ── */
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      gap: 12px;
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .item-info { flex: 1; }
+
+    .item-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .item-desc {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .item-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red);
+      white-space: nowrap;
+      padding-top: 1px;
+    }
+
+    /* ── BEBIDAS (sem descrição, linha compacta) ── */
+    .menu-item.compact {
+      padding: 11px 0;
+    }
+
+    .menu-item.compact .item-name {
+      margin-bottom: 0;
+      font-size: 12.5px;
+    }
+
+    /* ── ACRÉSCIMOS (chips) ── */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-bottom: 8px;
+    }
+
+    .extra-chip {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .extra-chip .item-name {
+      font-size: 11px;
+      margin-bottom: 0;
+    }
+
+    .extra-chip .item-price {
+      font-size: 12px;
+    }
+
+    /* ── HERO BURGER IMAGE ── */
+    .burger-img-wrap {
+      width: 100%;
+      margin-top: 24px;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      height: 220px;
+      background: linear-gradient(135deg, #C0392B 0%, #E74C3C 50%, #E8612A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .burger-placeholder {
+      font-size: 110px;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3));
+    }
+
+    .burger-blob {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+    }
+
+    /* ── RED BLOB SECTION (bebidas bg) ── */
+    .red-section {
+      background: var(--red);
+      margin: 0 -0px;
+      padding: 28px 24px 28px;
+      position: relative;
+    }
+
+    .red-section .section-header h2 {
+      color: var(--white);
+    }
+
+    .red-section .dot { background: var(--white); }
+
+    .red-section .menu-item {
+      border-bottom-color: rgba(255,255,255,0.15);
+    }
+
+    .red-section .item-name { color: var(--white); }
+
+    .red-section .item-price {
+      color: var(--white);
+      background: rgba(255,255,255,0.2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--text);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-icon {
+      background: var(--red);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .footer-info p {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.3px;
+    }
+
+    .footer-info p:last-child {
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* ── RED WAVE TOP ── */
+    .wave-top {
+      overflow: hidden;
+      line-height: 0;
+      background: var(--cream);
+    }
+    .wave-top svg { display: block; width: 100%; }
+
+    .wave-bottom {
+      overflow: hidden;
+      line-height: 0;
+      background: var(--red);
+    }
+    .wave-bottom svg { display: block; width: 100%; }
+
+    /* ── SCROLLBAR ── */
+    @media (min-width: 480px) {
+      body { box-shadow: 0 0 40px rgba(0,0,0,0.12); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">Lanchonete</div>
+        <div class="hero-name">Borcelle</div>
+      </div>
+      <div class="logo-badge">
+        <span class="lachonete">Lachonete</span>
+        <div class="line"></div>
+        <div class="burger-icon">🍔</div>
+        <div class="line"></div>
+        <span class="brand">Borcelle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="scrollTo('sanduiches')">Sanduíches</button>
+    <button class="nav-tab" onclick="scrollTo('bebidas')">Bebidas</button>
+    <button class="nav-tab" onclick="scrollTo('acrescimos')">Acréscimos</button>
+  </div>
+
+  <!-- BURGER IMAGE BANNER -->
+  <div class="burger-img-wrap">
+    <div class="burger-placeholder">🍔</div>
+    <svg class="burger-blob" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" preserveAspectRatio="none">
+      <path d="M0,20 Q120,40 240,20 Q360,0 480,20 L480,40 L0,40 Z" fill="#FAF3E8"/>
+    </svg>
+  </div>
+
+  <!-- SANDUÍCHES -->
+  <div class="section" id="sanduiches">
+    <div class="section-header">
+      <div class="dot"></div>
+      <h2>Sanduíches</h2>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-name">Simples</div>
+        <div class="item-desc">Hambúrguer bovino 180g, queijo, cebola</div>
+      </div>
+      <div class="item-price">R$12</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-name">Bacon</div>
+        <div class="item-desc">Hambúrguer bovino 180g, queijo, cebola e bacon</div>
+      </div>
+      <div class="item-price">R$10</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-name">Duplo</div>
+        <div class="item-desc">Dois hambúrgueres 150g, queijo mussarela, cebola</div>
+      </div>
+      <div class="item-price">R$12</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-name">Turbinado</div>
+        <div class="item-desc">Hambúrguer bovino 180g, queijo, cebola, bacon, milho</div>
+      </div>
+      <div class="item-price">R$10</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-name">Frango</div>
+        <div class="item-desc">Hambúrguer de frango, queijo mussarela, cebola</div>
+      </div>
+      <div class="item-price">R$10</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-info">
+        <div class="item-name">Frango com Bacon</div>
+        <div class="item-desc">Hambúrguer de frango, queijo mussarela, cebola e bacon</div>
+      </div>
+      <div class="item-price">R$10</div>
+    </div>
+  </div>
+
+  <!-- WAVE into red section -->
+  <div class="wave-top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 50" preserveAspectRatio="none">
+      <path d="M0,0 Q120,50 240,25 Q360,0 480,35 L480,50 L0,50 Z" fill="#D93B2B"/>
+    </svg>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="red-section" id="bebidas">
+    <div class="section-header">
+      <div class="dot"></div>
+      <h2>Bebidas</h2>
+    </div>
+
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Refrigerante de Cola</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Refrigerante de Limão</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Refrigerante Zero</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Soda Italiana</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Suco de Laranja</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Cerveja</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Água com Gás</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+    <div class="menu-item compact">
+      <div class="item-info"><div class="item-name">Água sem Gás</div></div>
+      <div class="item-price">R$12</div>
+    </div>
+  </div>
+
+  <!-- WAVE out of red section -->
+  <div class="wave-bottom">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 50" preserveAspectRatio="none">
+      <path d="M0,15 Q120,50 240,25 Q360,0 480,40 L480,0 L0,0 Z" fill="#FAF3E8"/>
+    </svg>
+  </div>
+
+  <!-- ACRÉSCIMOS -->
+  <div class="section" id="acrescimos">
+    <div class="section-header">
+      <div class="dot"></div>
+      <h2>Acréscimo</h2>
+    </div>
+
+    <div class="extras-grid">
+      <div class="extra-chip">
+        <span class="item-name">Queijo</span>
+        <span class="item-price">R$7</span>
+      </div>
+      <div class="extra-chip">
+        <span class="item-name">Bacon</span>
+        <span class="item-price">R$5</span>
+      </div>
+      <div class="extra-chip">
+        <span class="item-name">Queijo Parmesão</span>
+        <span class="item-price">R$4</span>
+      </div>
+      <div class="extra-chip">
+        <span class="item-name">Cebola</span>
+        <span class="item-price">R$4</span>
+      </div>
+      <div class="extra-chip">
+        <span class="item-name">Requeijão</span>
+        <span class="item-price">R$4</span>
+      </div>
+      <div class="extra-chip">
+        <span class="item-name">Batata Frita</span>
+        <span class="item-price">R$4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-icon">🍔</div>
+    <div class="footer-info">
+      <p>@grandesite</p>
+      <p>(12) 3456-7890</p>
+    </div>
+  </div>
+
+  <script>
+    function scrollTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Highlight active tab on scroll
+    const sections = ['sanduiches', 'bebidas', 'acrescimos'];
+    const tabs = document.querySelectorAll('.nav-tab');
+
+    window.addEventListener('scroll', () => {
+      let current = sections[0];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+      });
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('active', sections[i] === current);
+      });
+    });
+  </script>
+</body>
+</html>
